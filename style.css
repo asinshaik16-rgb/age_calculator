@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --ink: #252044;
+  --muted: #77738e;
+  --purple: #6b4cf6;
+  --pink: #ff719e;
+  --paper: #fbfaff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  background: radial-gradient(circle at 12% 15%, #f3eaff 0, transparent 28%),
+              radial-gradient(circle at 88% 75%, #ffe8f0 0, transparent 26%), var(--paper);
+  overflow-x: hidden;
+}
+.page { position: relative; z-index: 1; width: min(1100px, 90%); margin: auto; }
+.topbar { display:flex; align-items:center; justify-content:space-between; padding:28px 0; }
+.brand { color:var(--ink); text-decoration:none; font:800 21px Manrope,sans-serif; letter-spacing:-1px; }
+.brand-mark { color:var(--purple); font-size:25px; vertical-align:-2px; margin-right:5px; }
+.top-note { color:var(--muted); font-size:12px; letter-spacing:.2px; }
+.hero { text-align:center; padding:46px 0 28px; }
+.eyebrow { display:inline-flex; align-items:center; gap:9px; color:#765ee2; font-size:10px; font-weight:700; letter-spacing:2px; }
+.eyebrow span { width:7px; height:7px; border-radius:50%; background:#ff719e; box-shadow:0 0 0 4px #ffe2ed; }
+h1 { font:800 clamp(48px,7vw,76px)/1.08 Manrope,sans-serif; letter-spacing:-4px; margin:20px 0 13px; }
+h1 em { color:var(--purple); font-style:normal; position:relative; }
+h1 em:after { content:""; position:absolute; left:2px; right:0; bottom:1px; height:9px; background:#ffd0df; z-index:-1; border-radius:10px; transform:rotate(-2deg); }
+.intro { max-width:490px; margin:0 auto 35px; color:var(--muted); font-size:15px; line-height:1.75; }
+.calculator-card { max-width:650px; margin:auto; padding:34px 40px 28px; text-align:left; background:rgba(255,255,255,.88); border:1px solid #eeeafb; border-radius:25px; box-shadow:0 22px 65px rgba(65,44,130,.10), 0 3px 10px rgba(65,44,130,.03); backdrop-filter:blur(12px); }
+.card-heading { display:flex; align-items:center; justify-content:space-between; margin-bottom:26px; }
+.mini-label { margin:0 0 7px; color:#a09ab8; font-size:9px; font-weight:700; letter-spacing:1.8px; }
+h2 { margin:0; font:700 23px Manrope,sans-serif; letter-spacing:-.8px; }
+.sparkle { display:grid; place-items:center; width:43px; height:43px; color:#fff; font-size:23px; border-radius:14px; background:linear-gradient(135deg,#8b6cff,#c17aff); transform:rotate(8deg); box-shadow:0 7px 16px #b9a5ff66; }
+.field-grid { display:grid; grid-template-columns:1fr 1fr; gap:17px; }
+.field { display:flex; flex-direction:column; gap:9px; color:#514c6b; font-size:12px; font-weight:700; }
+.input-wrap { display:flex; align-items:center; gap:9px; border:1px solid #e8e5f1; background:#fcfbff; border-radius:12px; padding:0 12px; transition:.2s; }
+.input-wrap:focus-within { border-color:#9b86ff; box-shadow:0 0 0 3px #eeeaff; }
+.field-icon { font-size:16px; }
+input[type="date"] { min-width:0; width:100%; height:48px; border:0; outline:0; background:transparent; color:#38334f; font:500 12px 'DM Sans',sans-serif; }
+.calculate-btn { display:flex; justify-content:center; align-items:center; gap:13px; width:100%; margin-top:23px; padding:15px 20px; border:0; border-radius:12px; color:white; background:linear-gradient(105deg,#6b4cf6,#9570ff); font:700 13px 'DM Sans',sans-serif; cursor:pointer; box-shadow:0 9px 20px #7659ee40; transition:transform .2s,box-shadow .2s; }
+.calculate-btn:hover { transform:translateY(-2px); box-shadow:0 13px 24px #7659ee55; }
+.calculate-btn span { font-size:17px; }
+.privacy-note { text-align:center; color:#aaa5ba; font-size:10px; margin:13px 0 0; }
+.result { margin-top:26px; padding:22px 18px 5px; border-top:1px solid #f0edf7; text-align:center; animation:appear .45s ease both; }
+.result-rule { display:flex; align-items:center; gap:12px; color:#a29bb7; font-size:9px; font-weight:700; letter-spacing:2px; }
+.result-rule:before,.result-rule:after { content:""; height:1px; flex:1; background:#eeeaf7; }
+.age-numbers { display:flex; justify-content:center; gap:clamp(22px,7vw,65px); margin:20px 0 17px; }
+.age-unit { display:flex; flex-direction:column; gap:4px; }
+.age-unit strong { color:var(--purple); font:800 clamp(32px,5vw,46px)/1 Manrope,sans-serif; letter-spacing:-2px; }
+.age-unit span { color:#9690aa; font-size:11px; }
+.caption { max-width:440px; margin:0 auto; padding:14px 16px; border-radius:12px; background:#fff4f7; color:#8a4965; font-size:13px; line-height:1.6; }
+.reset-btn { margin-top:15px; padding:8px 13px; border:0; background:transparent; color:#7a66d8; font:600 11px 'DM Sans',sans-serif; cursor:pointer; }
+.error { min-height:0; margin:0; color:#d34e70; text-align:center; font-size:12px; }
+.error:not(:empty) { margin-top:13px; }
+.footer-note { margin:26px 0 0; color:#aaa5ba; font-size:11px; }
+.footer-note span { color:#f16c98; font-size:14px; margin-left:3px; }
+.decor { position:fixed; pointer-events:none; z-index:0; }
+.decor-one { width:150px;height:150px;left:-58px;top:28%; border:22px solid #e9ddff; border-radius:50%; opacity:.8; }
+.decor-two { width:70px;height:70px;right:9%;top:18%; background:#ffbdd2; border-radius:22px; transform:rotate(28deg); opacity:.55; }
+.decor-three { width:105px;height:105px;right:-42px;bottom:17%; border:17px solid #d8d0ff; transform:rotate(45deg); opacity:.7; }
+.decor-four { width:18px;height:18px;left:13%;bottom:15%; background:#ffc95e; border-radius:50%; box-shadow:28px -17px 0 -5px #8b72fa,-15px -37px 0 -6px #ff8fb1; }
+@keyframes appear { from {opacity:0; transform:translateY(9px)} to {opacity:1;transform:translateY(0)} }
+@media (max-width:600px) {
+  .page { width:88%; }
+  .topbar { padding:20px 0; }
+  .top-note { display:none; }
+  .hero { padding-top:40px; }
+  h1 { letter-spacing:-2.5px; }
+  .intro { font-size:13px; margin-bottom:27px; }
+  .calculator-card { padding:25px 19px 22px; border-radius:20px; }
+  .field-grid { grid-template-columns:1fr; gap:14px; }
+  .card-heading { margin-bottom:21px; }
+  h2 { font-size:20px; }
+  .age-numbers { gap:28px; }
+}

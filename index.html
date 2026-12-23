@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6c4cf1">
+  <title>AgeBloom | Age Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="decor decor-one"></div>
+  <div class="decor decor-two"></div>
+  <div class="decor decor-three"></div>
+  <div class="decor decor-four"></div>
+
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="AgeBloom home">
+        <span class="brand-mark">✳</span> agebloom
+      </a>
+      <span class="top-note">A little perspective, one date at a time.</span>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow"><span></span> YOUR TIME, BEAUTIFULLY COUNTED</div>
+      <h1>Every year tells<br> a <em>story.</em></h1>
+      <p class="intro">Discover how far you’ve come. Enter two dates and let’s celebrate the time that makes you, you.</p>
+
+      <section class="calculator-card" aria-labelledby="calculator-title">
+        <div class="card-heading">
+          <div>
+            <p class="mini-label">THE LITTLE TIME MACHINE</p>
+            <h2 id="calculator-title">Calculate your age</h2>
+          </div>
+          <div class="sparkle" aria-hidden="true">✦</div>
+        </div>
+
+        <form id="age-form">
+          <div class="field-grid">
+            <label class="field">
+              <span>Date of birth</span>
+              <span class="input-wrap"><span class="field-icon">🎂</span>
+                <input type="date" id="birth-date" required>
+              </span>
+            </label>
+            <label class="field">
+              <span>Calculate age as of</span>
+              <span class="input-wrap"><span class="field-icon">📅</span>
+                <input type="date" id="as-of-date" required>
+              </span>
+            </label>
+          </div>
+          <button type="submit" class="calculate-btn">Calculate my age <span aria-hidden="true">↗</span></button>
+          <p class="privacy-note">✧ Your dates stay right here in your browser.</p>
+        </form>
+
+        <section class="result" id="result" aria-live="polite" hidden>
+          <div class="result-rule"><span>YOUR AGE IS</span></div>
+          <div class="age-numbers">
+            <div class="age-unit"><strong id="years">0</strong><span>years</span></div>
+            <div class="age-unit"><strong id="months">0</strong><span>months</span></div>
+            <div class="age-unit"><strong id="days">0</strong><span>days</span></div>
+          </div>
+          <p class="caption" id="caption"></p>
+          <button type="button" class="reset-btn" id="reset-btn">Calculate another age ↻</button>
+        </section>
+        <p class="error" id="error" role="alert"></p>
+      </section>
+      <p class="footer-note">Made for all the chapters that brought you here <span>♥</span></p>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
